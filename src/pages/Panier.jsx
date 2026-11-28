@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { obtenirPanier, modifierQuantite, retirerDuPanier, totalPanier, ecouterPanier } from '../lib/panier';
+import { urlOptimisee } from '../lib/photos';
 
 export default function Panier() {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ export default function Panier() {
               {lignes.map((l) => (
                 <div key={l.articleId} style={styles.ligne}>
                   <div style={styles.imageZone}>
-                    {l.photoUrl ? <img src={l.photoUrl} alt={l.designation} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : '📦'}
+                    {l.photoUrl ? <img src={urlOptimisee(l.photoUrl, 160)} alt={l.designation} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : '📦'}
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700 }}>{l.designation}</div>

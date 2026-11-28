@@ -7,6 +7,7 @@ import { ajouterAuPanier } from '../lib/panier';
 import { estFavori, basculerFavori } from '../lib/favoris';
 import { marquerCommeVu } from '../lib/vus-recemment';
 import { useTitrePage } from '../lib/titre';
+import { urlOptimisee } from '../lib/photos';
 
 export default function Produit() {
   const { id } = useParams();
@@ -120,7 +121,7 @@ export default function Produit() {
           <div>
             <div style={styles.imageZone}>
               {photoActive ? (
-                <img src={photoActive} alt={produit.designation} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={urlOptimisee(photoActive, 900)} alt={produit.designation} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
                 <span style={{ fontSize: 60, opacity: 0.3 }}>📦</span>
               )}
@@ -137,7 +138,7 @@ export default function Produit() {
                       outline: photoActive === photo.url ? '2px solid var(--gold-deep)' : '2px solid transparent',
                     }}
                   >
-                    <img src={photo.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={urlOptimisee(photo.url, 200)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </button>
                 ))}
               </div>

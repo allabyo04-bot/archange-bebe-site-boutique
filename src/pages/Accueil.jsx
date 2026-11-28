@@ -6,6 +6,7 @@ import CarteProduit from '../components/CarteProduit';
 import CarrouselPromo from '../components/CarrouselPromo';
 import { useTitrePage } from '../lib/titre';
 import { themeDuJour } from '../lib/saison';
+import { urlOptimisee } from '../lib/photos';
 
 // Icône et couleur de pastille selon le nom de la famille (base de gestion).
 const ICONES_FAMILLES = [
@@ -147,7 +148,7 @@ export default function Accueil() {
             <div className="hero-collage" aria-hidden="true">
               {photosCollage.map((p, i) => (
                 <div key={p.id} className={`hero-collage-carte carte-${i}`}>
-                  <img src={p.photoUrl} alt="" />
+                  <img src={urlOptimisee(p.photoUrl, 400)} alt="" />
                 </div>
               ))}
               <img src="/logo-archange-bebe.png" alt="" className="hero-collage-logo" />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { urlOptimisee } from '../lib/photos';
 
 export default function CarteProduit({ produit }) {
   const enPromo = produit.prixPromo != null && Number(produit.prixPromo) < Number(produit.prixVente);
@@ -15,7 +16,7 @@ export default function CarteProduit({ produit }) {
     >
       <div style={styles.imageZone}>
         {produit.photoUrl ? (
-          <img src={produit.photoUrl} alt={produit.designation} style={styles.image} />
+          <img src={urlOptimisee(produit.photoUrl, 500)} alt={produit.designation} loading="lazy" style={styles.image} />
         ) : (
           <span style={{ fontSize: 32, opacity: 0.3 }}>📦</span>
         )}

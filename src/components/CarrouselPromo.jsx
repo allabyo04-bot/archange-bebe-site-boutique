@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { urlOptimisee } from '../lib/photos';
 
 const INTERVALLE_MS = 4500;
 
@@ -32,7 +33,7 @@ export default function CarrouselPromo({ produits }) {
       <Link to={`/produit/${produit.id}`} style={styles.lien}>
         <div style={styles.slide}>
           {produit.photoUrl ? (
-            <img src={produit.photoUrl} alt={produit.designation} style={styles.image} />
+            <img src={urlOptimisee(produit.photoUrl, 500)} alt={produit.designation} style={styles.image} />
           ) : (
             <div style={styles.imagePlaceholder} />
           )}
